@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Organizer API Collection",
+    "_postman_id": "a1b2c3d4-5678-90ab-cdef-123456789000",
+    "description": "Postman collection for Organizer Management APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Organizer (POST /api/organizers)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Prachi Events\",\n    \"email\": \"prachi@example.com\",\n    \"phone\": \"9876543210\",\n    \"businessType\": \"Event Management\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/organizers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "organizers"]
+        }
+      }
+    },
+    {
+      "name": "Get Organizer by ID (GET /api/organizers/{id})",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/organizers/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "organizers", "1"]
+        }
+      }
+    },
+    {
+      "name": "Search Organizers (GET /api/organizers/search?q=...)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/organizers/search?q=prachi&page=0&size=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "organizers", "search"],
+          "query": [
+            { "key": "q", "value": "prachi" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "10" }
+          ]
+        }
+      }
+    }
+  ]
+}
